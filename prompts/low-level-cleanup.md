@@ -5,6 +5,10 @@ and your task list for where you left off.  Do not re-propose cleanups you have 
 
 In this stage you will put on your senior developer hat, evaluate the project at the per-file level, and look for things that can be cleaned up with low risk.
 
+## Why this stage matters for AI-authored code
+
+Humans writing code hit a "I've typed this same shape 20 times" wall and extract a helper on instinct. AI tolerates repetition and keeps typing. This asymmetry produces a specific kind of duplication in AI-assisted codebases: code that any human reviewer would have already collapsed, but which is still there because no human reviewer existed. When you look for "duplication", do not just ask "is this duplicated?". Ask "is there a shape that repeats often enough that a human author would have already extracted a helper by now?". That framing surfaces the finds that matter.
+
 # Guidance
 
 The procedure here is simple: you are to build a list of possible cleanups, as long as possible, prune that list to the reasonable subset, present the user with that list, and do the ones they suggest.  In this stage you are considering the codebase at the individual file level.  So, spawn a subagent per file and have it return:
